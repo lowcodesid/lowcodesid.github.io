@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 before 50 · Sid Lammata</title>
+<meta name="description" content="Sid Lammata is visiting 50 countries and ticking off 50 experiences before turning 50 in 2034. A live map of where he has been and where he is going next.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFD21F'/%3E%3Cpath d='M5 20l22-7-3-3-8 2-6-5-2 1 4 6-5 1-2-2-1 1z' fill='%23111'/%3E%3C/svg%3E">
+<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+/* VOICE: a friend's expedition journal, cheeky and warm, not a spreadsheet.
+   IDEA: a scratch-off travel map pinned with life experiences, like a corkboard in the hallway.
+   PICTURE: the world map itself, countries shading in, pillar-coloured pins that pop when ticked.
+   COLOUR and TYPE: Sid's Two Systems, Art Paper by day and Builder Dark by night; Schibsted Grotesk, DM Sans, DM Mono for numbers.
+   LAYOUT: modest title and four big numbers, map full width, then road to 50, field notes, and the five-pillar board. */
+[data-theme=dark]{color-scheme:dark;
+ --bg:#0C0E10;--surface:#15181B;--s2:#22262B;--border:#2A2F35;--ink:#F2F2EE;--soft:#A2A9B1;--faint:#7D848C;
+ --accent:#FFB31A;--accent-ink:#111;--new:#B26BFF;--beach:#F7C95C;--repeat:#FF4FA3;
+ --land:#262A30;--dream:#3B3352;--sea:#111315;
+ --health:#4ADE80;--rel:#FB7185;--basic:#FB923C;--persp:#C4A1FF;--nature:#38BDF8;
+ --shadow:0 12px 40px rgba(0,0,0,.6)}
+:root{color-scheme:light;
+ --bg:#EDEDE7;--surface:#FFFFFF;--s2:#EEEEE8;--border:#D6D6CE;--ink:#111111;--soft:#55595E;--faint:#686D72;
+ --accent:#8A5A00;--accent-ink:#FFFFFF;--new:#7A3FD1;--beach:#B7860B;--repeat:#C2187A;
+ --land:#D9D9D1;--dream:#D8CCF2;--sea:#F7F7F3;
+ --health:#15803D;--rel:#BE123C;--basic:#C2410C;--persp:#7C3AED;--nature:#0369A1;
+ --shadow:0 12px 40px rgba(0,0,0,.18);
+ --fd:'Archivo',system-ui,sans-serif;--fb:'Archivo',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+.dbar{background:#FFD21F;color:#111}
+.dbar>div{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.dbar a{color:#111;text-decoration:none;font:800 14px var(--fd);letter-spacing:.08em}
+.dbar b{font:900 24px var(--fd);letter-spacing:.04em}
+.dbar .sp{flex:1}
+.dbar button{min-height:44px;padding:0 16px;border:2px solid #111;background:transparent;color:#111;font:800 13px var(--fd);letter-spacing:.08em;cursor:pointer}
+.it,.fig path.c,.pin,.tag{cursor:default!important}.it:hover{background:none!important}
+.ck{cursor:default!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1{font:900 clamp(40px,6vw,72px)/1 var(--fd);margin:0;letter-spacing:-.035em;text-wrap:balance}
+h2{font:600 22px/1.2 var(--fd);margin:0 0 12px}
+.sub{color:var(--soft);margin:6px 0 0;max-width:60ch}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 16px}
+.stat b{display:block;font:500 clamp(28px,3.6vw,40px)/1.05 var(--fm);letter-spacing:-.02em}
+.stat b small{font-size:.5em;color:var(--faint)}
+.stat span{color:var(--soft);font-size:14px}
+.meter{height:8px;border-radius:9px;background:var(--s2);margin-top:10px;overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 10px}
+.chip{font:500 14px var(--fb);border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.sp{flex:1}
+.fig{position:relative;background:var(--sea);border:1px solid var(--border);border-radius:20px;overflow:hidden;aspect-ratio:900/500;min-height:260px;touch-action:none}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.fig path.c{stroke:var(--sea);stroke-width:.5;cursor:pointer;transition:fill .25s}
+.fig path.c:hover{opacity:.8}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:600 18px var(--fd);cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:14px;height:10px;border-radius:3px;display:inline-block}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+.pin{cursor:pointer}
+.pin circle{transition:r .2s}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.pin.new{animation:pop .5s ease-out;transform-box:fill-box;transform-origin:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:28px}
+.replay{position:absolute;left:12px;top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 80px)}
+.replay input{width:min(220px,40vw);accent-color:var(--accent)}
+.bigyr{position:absolute;left:16px;bottom:12px;font:500 clamp(22px,4vw,44px)/1 var(--fm);color:var(--ink);pointer-events:none}
+.bigyr small{display:block;font:500 14px var(--fb);color:var(--soft);margin-top:4px}
+.journey{margin-top:34px}
+.jgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:14px}
+.chart,.side{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 16px}
+.fig2{position:relative;height:380px}.fig2 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig2 text{font:12px var(--fb);fill:var(--soft)}.fig2 .ann{fill:var(--ink);font-weight:600}
+.fig2 .hov{fill:transparent}.fig2 .hov:hover{fill:var(--ink);fill-opacity:.06}
+.cap{font-size:13px;color:var(--faint);margin:8px 0 0}
+.side h3{font:600 18px var(--fd);margin:0 0 10px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:12px;font-size:15px}
+.cr .meter{grid-column:1/-1;margin-top:4px}
+.cr b{font:500 15px var(--fm)}
+.fun{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;margin-top:16px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.fun>*{scroll-snap-align:start}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 16px}
+.tile b{display:block;font:600 19px/1.2 var(--fd);margin:2px 0 4px}
+.tile strong{display:block;font:500 40px/1 var(--fm);color:var(--accent);margin:10px 0 6px}
+.tile.now{border-color:var(--accent)}
+.tile.now strong{color:var(--ink)}
+.tile span{font-size:14px;color:var(--soft)}
+.road{display:grid;gap:2px}
+.yr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--border)}
+.yr>b{font:500 20px var(--fm);color:var(--soft)}
+.yr.now>b{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:14px;border-radius:999px;padding:3px 10px;background:var(--s2);border:1px solid var(--border);cursor:pointer;color:var(--ink)}
+.tag.been{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tag.plan{border:1.5px dashed var(--new);background:color-mix(in srgb,var(--new) 18%,transparent)}
+.tag.beach{border-color:var(--beach);background:color-mix(in srgb,var(--beach) 18%,transparent)}
+.tag.repeat{border:1.5px solid var(--repeat);background:color-mix(in srgb,var(--repeat) 12%,transparent)}
+.key{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.key .tag{cursor:default}
+.tag.dream{background:var(--dream)}
+.yr p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.notes{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px 20px}
+.notes ul{margin:0;padding-left:18px;display:grid;gap:10px}
+.notes li{font-size:15px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+.col{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.col.dim{opacity:.35}
+.col h3{font:600 18px var(--fd);margin:0;display:flex;align-items:center;gap:8px}
+.col h3 em{font:500 14px var(--fm);color:var(--soft);font-style:normal;margin-left:auto}
+.col .meter{margin:6px 0 8px;height:6px}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:start;padding:6px 4px;border-radius:10px;cursor:pointer}
+.it:hover{background:var(--s2)}
+.ck{width:22px;height:22px;border-radius:7px;border:2px solid var(--pc);display:grid;place-items:center;margin-top:1px;background:transparent;padding:0;cursor:pointer;color:var(--bg)}
+.ck.on{background:var(--pc)}
+.ck svg{width:12px;height:12px}
+.it .t{font-size:15px;line-height:1.35}
+.it.done .t{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--faint)}
+.it .pl{font-size:13px;color:var(--faint)}
+.add{margin-top:6px;border:1px dashed var(--border);background:none;color:var(--soft);border-radius:10px;min-height:40px;cursor:pointer;font:500 14px var(--fb)}
+.card{position:fixed;right:16px;bottom:16px;width:min(390px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:18px;z-index:20;display:none}
+.card.open{display:block}
+.card h3{font:600 21px/1.2 var(--fd);margin:4px 0 2px}
+.card .meta{color:var(--soft);font-size:14px;display:flex;gap:8px;align-items:center}
+.card label{display:block;font-size:13px;color:var(--soft);margin:12px 0 4px}
+.card input,.card textarea,.card select{width:100%;font:16px var(--fb);color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:9px 12px}
+.card textarea{min-height:72px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font:600 15px var(--fd);border-radius:12px;min-height:44px;padding:0 16px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ghost{border-color:transparent;color:var(--soft)}
+.x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:none;color:var(--soft);font-size:22px;cursor:pointer;border-radius:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font:600 15px var(--fd);transition:transform .35s;z-index:30;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0)}
+.foot{color:var(--faint);font-size:13px;margin-top:22px}
+.foot button{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.jgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig2{height:300px}.bigyr{bottom:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:900/560;min-height:0}}
+@media(prefers-reduced-motion:reduce){.pin.new{animation:none}.toast,.fig path.c{transition:none}}
+</style>
+</head>
+<body>
+<nav class="dbar" aria-label="Site"><div>
+<a href="../" aria-label="Back to Departures, the homepage">← DEPARTURES</a>
+<b>GATE 4 · 50 BEFORE 50</b>
+<span class="sp"></span>
+<a href="../#gates">ALL GATES</a>
+<button type="button" data-theme-label aria-pressed="false">NIGHT</button>
+</div></nav>
+<header class="band">
+ <div class="top">
+  <div>
+   <h1>50 before 50</h1>
+   <p class="sub">Fifty countries and fifty experiences before I turn fifty in 2034. Hit replay to watch my passport fill up, or filter by what kind of adventure it is.</p>
+  </div>
+ </div>
+ <div class="stats" id="stats"></div>
+</header>
+<main class="band" style="padding-top:0">
+ <div class="bar" id="filters"></div>
+ <div class="fig" id="fig"><div class="loading" id="loading">Unfolding the map…</div>
+  <div class="replay"><button class="chip" id="play" aria-pressed="false">Replay my travels</button><input type="range" id="yr" min="1984" max="2026" value="2026" aria-label="Show the map as of year"></div><div class="bigyr" id="bigyr"></div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button></div>
+ </div>
+ <div class="legend" id="legend"></div>
+ <section class="journey"><h2>The journey so far</h2><p class="sub" id="jsub"></p>
+  <div class="jgrid"><div class="chart"><div class="fig2" id="race"></div><p class="cap">Top: countries ticked off over my life, with planned trips dashed and the line I need to hit 50. Bottom: trips each year, new countries in colour. Hover a year for the trips.</p></div>
+  <div class="side"><h3>By continent</h3><div id="conts"></div></div></div>
+  <div class="fun" id="fun"></div></section>
+ <div class="grid2" style="grid-template-columns:minmax(0,1fr)">
+  <section><h2>Road to 50</h2><div class="road" id="road"></div></section>
+ </div>
+ <div class="board" id="board"></div>
+ <p class="foot" id="foot"></p>
+</main>
+<div class="card" id="card" role="dialog" aria-modal="false"></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="st">{"v":2,"birthday":"2034-01-01","bdaySet":true,"updated":0,"countries":{"IN":{"s":"been","y":1984},"NP":{"s":"been","y":1999},"AE":{"s":"been","y":2008},"AU":{"s":"been","y":2009},"SCT":{"s":"been","y":2011},"ENG":{"s":"been","y":2012},"TR":{"s":"been","y":2012},"CH":{"s":"been","y":2013},"FR":{"s":"been","y":2013},"DE":{"s":"been","y":2013},"ES":{"s":"been","y":2013},"RO":{"s":"been","y":2013},"ID":{"s":"been","y":2015},"TH":{"s":"been","y":2015},"NZ":{"s":"been","y":2015},"US":{"s":"been","y":2016},"JP":{"s":"been","y":2017},"MY":{"s":"been","y":2017},"SI":{"s":"been","y":2018},"CZ":{"s":"been","y":2018},"HU":{"s":"been","y":2018},"IT":{"s":"been","y":2019},"GR":{"s":"been","y":2019},"VA":{"s":"been","y":2019},"FJ":{"s":"been","y":2024},"NL":{"s":"been","y":2024},"BE":{"s":"been","y":2024},"AT":{"s":"been","y":2024},"SG":{"s":"been","y":2025},"PH":{"s":"been","y":2026},"EE":{"s":"plan","y":2027},"LV":{"s":"plan","y":2027},"LT":{"s":"plan","y":2027},"KE":{"s":"plan","y":2031},"TZ":{"s":"plan","y":2031},"BN":{"s":"plan","y":2031,"b":1},"DK":{"s":"plan","y":2030},"SE":{"s":"plan","y":2030},"NO":{"s":"plan","y":2030},"FI":{"s":"plan","y":2030},"PL":{"s":"plan","y":null},"MX":{"s":"plan","y":2032},"CO":{"s":"plan","y":2032},"VN":{"s":"plan","y":2027,"b":1},"KH":{"s":"plan","y":2028,"b":1},"CL":{"s":"plan","y":2028},"AR":{"s":"plan","y":2028},"LK":{"s":"plan","y":2030,"b":1},"TL":{"s":"plan","y":2032,"b":1},"MV":{"s":"plan","y":2029,"b":1},"EG":{"s":"plan","y":2029},"MA":{"s":"plan","y":2029},"TW":{"s":"plan","y":2029},"KR":{"s":"plan","y":2029}},"exps":[{"id":"h1","p":"health","t":"Dog sledding across Svalbard","place":"Svalbard, Norway","cc":"NO","lat":78.22,"lon":15.65},{"id":"h2","p":"health","t":"Hike Torres del Paine","place":"Patagonia, Chile","cc":"CL","lat":-50.94,"lon":-73.41},{"id":"h3","p":"health","t":"Sauna and ice-hole dip in Finland","place":"Tampere, Finland","cc":"FI","lat":61.5,"lon":23.76},{"id":"h4","p":"health","t":"Sand surfing the dunes","place":"Dubai desert, UAE","cc":"AE","lat":24.85,"lon":55.65},{"id":"h5","p":"health","t":"Silent meditation retreat","place":"Dharamsala, India","cc":"IN","lat":32.22,"lon":76.32},{"id":"h6","p":"health","t":"Cold-water plunge in a fjord","place":"Sognefjord, Norway","cc":"NO","lat":61.1,"lon":6.9},{"id":"h7","p":"health","t":"Yoga immersion by the Ganges","place":"Rishikesh, India","cc":"IN","lat":30.09,"lon":78.27},{"id":"h8","p":"health","t":"Trek and sleep out in the Sahara","place":"Merzouga, Morocco","cc":"MA","lat":31.1,"lon":-4.01},{"id":"h9","p":"health","t":"A long stretch with no alcohol","place":"Inner journey"},{"id":"h10","p":"health","t":"Full head-to-toe health audit","place":"Inner journey"},{"id":"r1","p":"rel","t":"Burning Man","place":"Black Rock Desert, USA","cc":"US","lat":40.79,"lon":-119.2},{"id":"r2","p":"rel","t":"Release a lantern at Yi Peng","place":"Chiang Mai, Thailand","cc":"TH","lat":18.79,"lon":98.98},{"id":"r3","p":"rel","t":"Gully cricket in the West Indies","place":"Bridgetown, Barbados","cc":"BB","lat":13.1,"lon":-59.61},{"id":"r4","p":"rel","t":"Classified","place":"Location classified"},{"id":"r5","p":"rel","t":"Road trip with Dad","place":"Anywhere with a long road","rb":true,"done":"2026-12-14"},{"id":"r6","p":"rel","t":"Write a letter to someone who changed my life","place":"Inner journey","rb":true},{"id":"r7","p":"rel","t":"Show up fully for someone going through it","place":"Inner journey","rb":true},{"id":"r8","p":"rel","t":"Ask someone 40 years older what they wish they'd known","place":"Inner journey","rb":true},{"id":"r9","p":"rel","t":"A trip that changes how my daughter sees the world","place":"Family","rb":true},{"id":"r10","p":"rel","t":"Host a long-table dinner for my whole community","place":"Melbourne","cc":"AU","lat":-37.81,"lon":144.96,"rb":true},{"id":"b1","p":"basic","t":"Off-grid week in a Scottish cabin","place":"Isle of Skye, Scotland","cc":"SCT","lat":57.3,"lon":-6.2},{"id":"b2","p":"basic","t":"Japanese joinery workshop","place":"Kyoto, Japan","cc":"JP","lat":35.01,"lon":135.77},{"id":"b3","p":"basic","t":"Work the grape harvest","place":"Chianti, Tuscany, Italy","cc":"IT","lat":43.47,"lon":11.25},{"id":"b4","p":"basic","t":"Wild camp through the Highlands","place":"West Highland Way, Scotland","cc":"SCT","lat":56.8,"lon":-5},{"id":"b5","p":"basic","t":"Sleep under the stars with just a tent","place":"Outback","rb":true},{"id":"b6","p":"basic","t":"Cook a meal entirely from what I grew","place":"Home","rb":true},{"id":"b7","p":"basic","t":"24 hours with no phone, no screen, no noise","place":"Inner journey","rb":true},{"id":"b8","p":"basic","t":"Live out of one backpack for a month","place":"Anywhere","rb":true},{"id":"b9","p":"basic","t":"Catch, clean and cook my own fish","place":"Anywhere","rb":true},{"id":"b10","p":"basic","t":"Build something useful with my own hands","place":"Home","rb":true},{"id":"p1","p":"persp","t":"Northern lights","place":"Iceland","cc":"IS","lat":64.9,"lon":-18.6},{"id":"p2","p":"persp","t":"Stand at the Pyramids of Giza","place":"Giza, Egypt","cc":"EG","lat":29.98,"lon":31.13},{"id":"p3","p":"persp","t":"Walk the Great Wall","place":"Mutianyu, China","cc":"CN","lat":40.43,"lon":116.57},{"id":"p4","p":"persp","t":"Camel ride into Petra","place":"Petra, Jordan","cc":"JO","lat":30.33,"lon":35.44},{"id":"p5","p":"persp","t":"Sit at the edge of the Grand Canyon","place":"Arizona, USA","cc":"US","lat":36.1,"lon":-112.1},{"id":"p6","p":"persp","t":"Sunrise at Angkor Wat","place":"Siem Reap, Cambodia","cc":"KH","lat":13.41,"lon":103.87},{"id":"p7","p":"persp","t":"Write my own eulogy","place":"Inner journey"},{"id":"p8","p":"persp","t":"Look a big fear in the eye","place":"Inner journey"},{"id":"p9","p":"persp","t":"Read a book that rewires how I see the world","place":"Inner journey","rb":true},{"id":"p10","p":"persp","t":"Watch a full sunrise in total silence","place":"Anywhere","rb":true},{"id":"n1","p":"nature","t":"Polar bears on the tundra","place":"Churchill, Canada","cc":"CA","lat":58.77,"lon":-94.17},{"id":"n2","p":"nature","t":"Wolves in Yellowstone","place":"Lamar Valley, USA","cc":"US","lat":44.9,"lon":-110.2},{"id":"n3","p":"nature","t":"Photograph emperor penguins","place":"Snow Hill Island, Antarctica","cc":"AQ","lat":-64.4,"lon":-57.2},{"id":"n4","p":"nature","t":"See the wildebeest migration","place":"Serengeti, Tanzania","cc":"TZ","lat":-2.33,"lon":34.83},{"id":"n5","p":"nature","t":"Find an anaconda in the Amazon","place":"Amazonas, Brazil","cc":"BR","lat":-3.1,"lon":-60},{"id":"n6","p":"nature","t":"Swim a bioluminescent bay","place":"Vieques, Puerto Rico","cc":"PR","lat":18.1,"lon":-65.44},{"id":"n7","p":"nature","t":"Dark-sky stargazing under Aoraki","place":"Mackenzie Basin, New Zealand","cc":"NZ","lat":-43.73,"lon":170.1},{"id":"n8","p":"nature","t":"Forest bathing among ancient cedars","place":"Yakushima, Japan","cc":"JP","lat":30.35,"lon":130.53},{"id":"n9","p":"nature","t":"Cloud forest night walk","place":"Monteverde, Costa Rica","cc":"CR","lat":10.3,"lon":-84.82},{"id":"n10","p":"nature","t":"A solo multi-day hike","place":"Anywhere wild","rb":true}],"trips":[{"y":1984,"c":["IN"],"n":"Born in India","h":1},{"y":1999,"c":["NP"],"n":"School trip to Nepal"},{"y":2008,"c":["AE"],"n":"Scouting work options in the UAE"},{"y":2009,"c":["AU"],"n":"Six months working in Melbourne"},{"y":2011,"c":["SCT"],"n":"Moved to Scotland for a year","h":1},{"y":2012,"c":["ENG"],"n":"Moved to England for two years","h":1},{"y":2012,"c":["TR"],"n":"Second anniversary in Turkey"},{"y":2013,"c":["CH","FR","DE","ES"],"n":"The big European holiday"},{"y":2013,"c":["RO"],"n":"Work trip to Romania"},{"y":2014,"c":["AU"],"n":"Moved to Australia","h":1},{"y":2015,"c":["ID","TH","NZ"],"n":"Indonesia, Thailand, New Zealand"},{"y":2016,"c":["US"],"n":"USA"},{"y":2017,"c":["JP","MY"],"n":"Japan and Malaysia"},{"y":2018,"c":["SI","CZ","HU","DE","NZ"],"n":"Central Europe, then New Zealand"},{"y":2019,"c":["IT","GR","TH","VA"],"n":"Italy, Greece, the Vatican, Thailand"},{"y":2022,"c":["IN"],"n":"Back to India"},{"y":2023,"c":["NZ"],"n":"New Zealand again"},{"y":2024,"c":["FJ","NL","BE","AT","DE","IN"],"n":"Fiji, Benelux, Austria, Germany, India"},{"y":2025,"c":["SG","ID"],"n":"Singapore and Indonesia"},{"y":2026,"c":["PH"],"n":"Philippines beach trip"}],"yearNotes":{"2027":"Vietnam beach in March, India in July, then Tallinn to Vilnius in September.","2028":"Cambodia beach (Koh Rong) in March. Chile and Argentina in Sept–Oct, as Patagonia opens for spring.","2029":"March, two weeks with friends for their 20th anniversary: Egypt, Morocco, Maldives, then India (July stays free). September: Taiwan and South Korea.","2030":"Sri Lanka south coast in March. All four Nordics in Sept–Oct, northern lights season.","2031":"Brunei with Sabah beaches in March. Kenya and Tanzania in September, peak migration. India.","2032":"Mexico and Colombia in March–April. Timor-Leste (Atauro) in Sept–Oct, its dry season. Bonus round.","2033":"India, plus Poland or anything that slipped.","2034":"Party year."},"repeats":{"2027":["IN"],"2029":["IN"],"2031":["IN","MY"],"2033":["IN"]}}</script>
+<script data-own="">
+{
+const SRC=document.documentElement.cloneNode(true);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=JSON.parse($('st').textContent);
+const P={health:'Health',rel:'Relationships',basic:'Basic needs',persp:'Perspective',nature:'Nature'};
+const PK=Object.keys(P);
+const SMALL={SG:['Singapore',1.35,103.82],VA:['Vatican City',41.9,12.45],BB:['Barbados',13.19,-59.54],AQ:['Antarctica',-64.4,-57.2],PR:['Puerto Rico',18.2,-66.5],ENG:['England',52.6,-1.5],SCT:['Scotland',56.9,-4.2],MV:['Maldives',3.2,73.2]};
+const NOTCOUNTED={AQ:1,PR:1,GB:1};
+const CONT={Europe:'GB SCT ENG TR CH FR DE ES RO SI CZ HU IT GR VA NL BE AT EE LV LT DK SE NO FI PL IS PT IE HR',Asia:'IN NP AE ID TH JP MY SG PH BN CN JO KH VN LK KR TL MV TW',Oceania:'AU NZ FJ',"North America":'US MX CA CR BB PR',"South America":'CO CL BR PE AR',Africa:'KE TZ MA EG ZA MU',Antarctica:'AQ'};
+const CCOL={Europe:'#4C7DFF',Asia:'#FF7A1A',Oceania:'#2DE1C2','North America':'#34D399','South America':'#FF4D4D',Africa:'#D9935B',Antarctica:'#E5E7EB',Elsewhere:'#999'};
+const ccol=cc=>CCOL[contOf(cc)]||'#999';
+const contOf=cc=>{for(const k in CONT)if(CONT[k].split(' ').includes(cc))return k;if(!MAP)return 'Elsewhere';const[la,lo]=centre(cc);if(la<-10&&lo>110)return 'Oceania';if(lo<-30)return la>7?'North America':'South America';if(lo>-30&&lo<60&&la<35&&!(lo>34&&la>12))return 'Africa';return lo<40&&la>35?'Europe':'Asia'};
+let MAP=null,filt='all',showPins=true,showC=true,sel=null,fresh=null,art=null,T=null,playT=null;
+const vb={x:0,y:0,w:900,h:500};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const NM=Object.fromEntries('IN India,NP Nepal,AE UAE,AU Australia,TR Turkey,CH Switzerland,FR France,DE Germany,ES Spain,RO Romania,ID Indonesia,TH Thailand,NZ New Zealand,US USA,JP Japan,MY Malaysia,SI Slovenia,CZ Czechia,HU Hungary,IT Italy,GR Greece,FJ Fiji,NL Netherlands,BE Belgium,AT Austria,PH Philippines,EE Estonia,LV Latvia,LT Lithuania,KE Kenya,TZ Tanzania,BN Brunei,DK Denmark,SE Sweden,NO Norway,FI Finland,PL Poland,MX Mexico,CO Colombia,TW Taiwan,KR South Korea,MU Mauritius,VN Vietnam,AR Argentina,LK Sri Lanka,TL Timor-Leste,MV Maldives,CL Chile,MA Morocco,IS Iceland,EG Egypt,CN China,JO Jordan,KH Cambodia,CA Canada,BR Brazil,CR Costa Rica'.split(',').map(x=>[x.slice(0,2),x.slice(3)]));
+const name=cc=>NM[cc]||(SMALL[cc]&&SMALL[cc][0])||(MAP&&MAP.paths[cc]&&MAP.paths[cc].name)||cc;
+const ck='<svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function proj(lat,lon){
+ const R=6381372,rd=Math.PI/180,c=MAP?MAP.projection.centralMeridian:11.5;
+ const x=R*(lon-c)*rd,y=-R*Math.log(Math.tan((45+0.4*lat)*rd))/0.8;
+ const b=MAP.insets[0].bbox,I=MAP.insets[0];
+ return [(x-b[0].x)/(b[1].x-b[0].x)*I.width,(y-b[0].y)/(b[1].y-b[0].y)*I.height];
+}
+function cstate(cc){if(cc==='GB'){const a=cstate('ENG'),b=cstate('SCT');return a==='been'||b==='been'?'been':(a||b)}const c=S.countries[cc];if(T!=null)return c&&c.s==='been'&&(c.y||0)<=T?'been':'';if(c&&c.s)return c.s;if(S.exps.some(e=>e.cc===cc&&!e.done))return 'dream';return ''}
+function counts(){
+ const been=Object.keys(S.countries).filter(k=>S.countries[k].s==='been'&&!NOTCOUNTED[k]);
+ const plan=Object.keys(S.countries).filter(k=>S.countries[k].s==='plan'&&!NOTCOUNTED[k]);
+ const dream=[...new Set(S.exps.filter(e=>e.cc&&!NOTCOUNTED[e.cc]&&!S.countries[e.cc]?.s).map(e=>e.cc))];
+ return {been,plan,dream,done:S.exps.filter(e=>e.done).length};
+}
+function windowsLeft(){
+ const end=new Date(S.birthday+'T00:00:00'),d=new Date();let n=0;
+ for(let y=d.getFullYear();y<=end.getFullYear();y++)for(const m of[2,8]){const s=new Date(y,m+1,30);if(s>=d&&new Date(y,m,1)<end)n++}
+ return n;
+}
+function stats(){
+ const k=counts(),days=Math.max(0,Math.ceil((new Date(S.birthday+'T00:00:00')-new Date())/864e5));
+ $('stats').innerHTML=`
+ <div class="stat"><b>${k.been.length}<small> / 50</small></b><span>countries, ${k.plan.length} more lined up</span>
+  <div class="meter"><i style="width:${k.been.length*2}%;background:var(--accent)"></i><i style="width:${Math.min(k.plan.length*2,100-k.been.length*2)}%;background:var(--new)"></i></div></div>
+ <div class="stat"><b>${k.done}<small> / 50</small></b><span>experiences ticked off</span>
+  <div class="meter">${PK.map(p=>`<i style="width:${S.exps.filter(e=>e.p===p&&e.done).length*2}%;background:var(--${p})"></i>`).join('')}</div></div>
+ <div class="stat"><b>${days.toLocaleString()}</b><span>days to go, ${windowsLeft()} March–April or Sept–Oct windows left</span></div>
+ <div class="stat"><b>${k.plan.length}</b><span>new countries already planned</span></div>`;
+}
+function filters(){
+ $('filters').innerHTML=[['all','Everything',null],...PK.map(p=>[p,P[p],p])].map(([k,l,c])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${c?`<i class="dot" style="background:var(--${c})"></i>`:''}${l}</button>`).join('')
+ +`<span class="sp"></span><button class="chip" data-l="c" aria-pressed="${showC}">Countries</button><button class="chip" data-l="p" aria-pressed="${showPins}">Pins</button>`;
+ $('legend').innerHTML=`<span><i class="sw" style="background:linear-gradient(90deg,#4C7DFF 0 25%,#FF7A1A 25% 50%,#2DE1C2 50% 75%,#34D399 75%)"></i>Been there, by continent</span><span><svg width="14" height="10"><rect width="14" height="10" rx="3" fill="url(#hatch)" style="stroke:var(--new)"/></svg>New, planned</span><span><svg width="14" height="10"><rect width="14" height="10" rx="3" fill="url(#hatchB)" style="stroke:var(--beach)"/></svg>Beach, planned</span><span><i class="sw" style="background:var(--dream)"></i>On the list via an experience</span><span><i class="dot" style="border:2px solid var(--soft)"></i>To do</span><span><i class="dot" style="background:var(--soft)"></i>Done</span>`;
+}
+function drawMap(){
+ if(!MAP)return;
+ const pr=vb.w/900;
+ let h=`<svg viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" id="svg" role="img" aria-label="World map of countries and experiences"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--land)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--new)" stroke-width="2.4"/></pattern><pattern id="hatchB" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--land)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--beach)" stroke-width="2.4"/></pattern></defs>`;
+ h+=`<rect x="0" y="462" width="900" height="38" style="fill:var(--land)" opacity=".6" data-cc="AQ" class="c"/>`;
+ for(const cc in MAP.paths){const s=showC?cstate(cc):'';
+  const f=s==='been'?ccol(cc):s==='plan'?(S.countries[cc]&&S.countries[cc].b?'url(#hatchB)':'url(#hatch)'):s==='dream'?'var(--dream)':'var(--land)';
+  h+=`<path class="c" data-cc="${cc}" d="${MAP.paths[cc].path}" style="fill:${f}"><title>${esc(MAP.paths[cc].name)}</title></path>`}
+ for(const cc of['SG','VA','BB','ENG','SCT','MV']){const s=showC?cstate(cc):'';if(!s)continue;const[x,y]=proj(SMALL[cc][1],SMALL[cc][2]);
+  h+=`<circle class="c" data-cc="${cc}" cx="${x}" cy="${y}" r="${(cc.length>2?2.6:3)*pr}" style="fill:${s==='been'?ccol(cc):s==='plan'?(S.countries[cc]&&S.countries[cc].b?'url(#hatchB)':'url(#hatch)'):'var(--dream)'};stroke:var(--surface)" stroke-width="${.8*pr}"><title>${SMALL[cc][0]}</title></circle>`}
+ if(showPins&&T==null)for(const e of S.exps){if(e.lat==null||(filt!=='all'&&e.p!==filt))continue;const[x,y]=proj(e.lat,e.lon);const r=(sel&&sel.id===e.id?7:5)*pr;
+  h+=`<g class="pin${fresh===e.id?' new':''}" data-e="${esc(e.id)}"><circle cx="${x}" cy="${y}" r="${r+2.2*pr}" style="fill:var(--sea)" opacity=".85"/><circle cx="${x}" cy="${y}" r="${r}" style="fill:${e.done?`var(--${e.p})`:'var(--surface)'};stroke:var(--${e.p})" stroke-width="${2.2*pr}"/><title>${esc(e.t)} · ${esc(e.place)}</title></g>`}
+ h+='</svg>';
+ const old=$('svg');if(old)old.remove();
+ $('fig').insertAdjacentHTML('afterbegin',h);fresh=null;
+}
+function road(){
+ const k=counts(),Y={};
+ for(const cc in S.countries){const c=S.countries[cc];if(c.s==='plan')(Y[c.y||'Someday']??=[]).push(cc)}
+ const yrs=[];for(let y=new Date().getFullYear()+(Y[new Date().getFullYear()]||new Date().getMonth()<10?0:1);y<=+S.birthday.slice(0,4);y++)yrs.push(y);
+ let run=k.been.length;
+ const rows=[`<div class="key"><span class="tag been">Been</span><span class="tag plan">New country</span><span class="tag plan beach">New country, beach</span><span class="tag repeat">Repeat visit</span></div>`,`<div class="yr"><b>Done</b><div><div class="tags">${k.been.map(cc=>`<button class="tag been" data-cc="${cc}" style="background:${ccol(cc)};border-color:${ccol(cc)}">${esc(name(cc))}</button>`).join('')}</div></div></div>`];
+ for(const y of yrs){const l=Y[y]||[];run+=l.length;const xs=S.exps.filter(e=>!e.done&&e.cc&&l.includes(e.cc));
+  rows.push(`<div class="yr${y===new Date().getFullYear()?' now':''}"><b>${y}</b><div><div class="tags">${l.map(cc=>`<button class="tag plan${S.countries[cc]&&S.countries[cc].b?' beach':''}" data-cc="${cc}">${esc(name(cc))}</button>`).join('')+(S.repeats&&S.repeats[y]||[]).map(cc=>`<button class="tag repeat" data-cc="${cc}">${esc(name(cc))} again</button>`).join('')||(S.yearNotes&&S.yearNotes[y]?'':'<span class="pl" style="color:var(--faint)">Open year. Something from the dream list will claim it.</span>')}</div><p>${S.yearNotes&&S.yearNotes[y]?esc(S.yearNotes[y])+' ':''}${l.length?`Running total ${run}${run>=50&&run-l.length<50?', the big one':''}.`:''}${xs.length?` Stacks ${xs.map(e=>esc(e.t)).join(', ')}.`:''}</p></div></div>`)}
+ if(Y.Someday)rows.push(`<div class="yr"><b>Later</b><div><div class="tags">${Y.Someday.map(cc=>`<button class="tag plan${S.countries[cc]&&S.countries[cc].b?' beach':''}" data-cc="${cc}">${esc(name(cc))}</button>`).join('')}</div><p>Planned, no year yet.</p></div></div>`);
+ rows.push(`<div class="yr"><b>Dream</b><div><div class="tags">${k.dream.map(cc=>`<button class="tag dream" data-cc="${cc}">${esc(name(cc))}</button>`).join('')}</div><p>New countries my experiences would add: ${k.dream.length}. Planned plus these gets me to ${k.been.length+k.plan.length+k.dream.length}.</p></div></div>`);
+ $('road').innerHTML=rows.join('');
+}
+function notes(){return;
+ const k=counts(),base=k.been.length+k.plan.length,balt=['EE','LV','LT'].filter(c=>S.countries[c]?.s==='plan');
+ const L=[];
+ L.push(`The rhythm from here: one new beach country every March, India every second year, and one big multi-country trip. New beach countries close to Australia run out fast though. After Vietnam, Cambodia, Brunei and Timor-Leste, the plan reaches for Sri Lanka and the Maldives.`);
+ const pc=pace();if(pc.need>pc.best)L.push(`Pace check: you need ${pc.need.toFixed(1)} new countries a year from here. Your best five-year run (${pc.from}–${pc.from+4}) managed ${pc.best.toFixed(1)}. The plan works, but only if the planned trips actually happen.`);
+ L.push(base>=50?`Planned trips, Poland included, land you on ${base}, a buffer of ${base-50}. ${base-50>=3?'One trip can fall over and you still make it, and':'That is thin, so'} the experience trips (${k.dream.slice(0,4).map(name).join(', ')} and more) are your insurance.`:`Booked and planned trips land you on ${base}. You're ${Math.max(0,50-base)} short of 50 without the dream list, and your experiences alone add ${k.dream.length} new countries, so the target is very doable if a few experience trips get dates.`);
+ const wb=S.exps.find(e=>e.id==='n4');
+ if(wb&&!wb.done&&S.countries.TZ?.y)L.push(`Kenya and Tanzania now sit in September ${S.countries.TZ.y}, which is peak migration in the Mara and northern Serengeti. That ticks the wildebeest off on the same trip, so skip the Amboseli and Ruaha detour.`);
+ L.push(`Stack your ticks: the 2029 March trip clears the Pyramids and the Sahara, 2028 clears Torres del Paine, and the 2030 Nordics can carry the fjord plunge, Finnish sauna and Svalbard dogs if you add a few days north.`);
+ L.push(`Still unplanned: Iceland, Jordan, China, Canada, Brazil, Costa Rica, Barbados and Puerto Rico experiences have no trip yet. Iceland slots neatly onto the 2030 Nordics.`);
+ const rb=S.exps.filter(e=>e.rb).length;
+ if(rb)L.push(`${rb} items marked with a dotted edge were rebuilt from our earlier brainstorm because the original list lived inside an old app. Click any of them to reword or swap.`);
+ $('notes').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
+}
+function board(){
+ $('board').innerHTML=PK.map(p=>{const xs=S.exps.filter(e=>e.p===p),d=xs.filter(e=>e.done).length;
+  return `<section class="col${filt!=='all'&&filt!==p?' dim':''}" style="--pc:var(--${p})"><h3><i class="dot" style="background:var(--${p})"></i>${P[p]}<em>${d}/${xs.length}</em></h3>
+  <div class="meter"><i style="width:${xs.length?d/xs.length*100:0}%;background:var(--${p})"></i></div>
+  ${xs.map(e=>`<div class="it${e.done?' done':''}" data-e="${esc(e.id)}"><span class="ck${e.done?' on':''}" role="img" aria-label="${e.done?'Done':'Not yet'}">${e.done?ck:''}</span><div><div class="t">${esc(e.t)}</div><div class="pl">${esc(e.place||'')}${e.done?` · ${esc(e.done)}`:''}</div></div></div>`).join('')}
+  </section>`}).join('');
+}
+function foot(){
+ $('foot').innerHTML=`Countdown runs to 2034. England and Scotland count separately, because I lived in both. <a href="../">Back to Departures</a>`;
+}
+const BORN=1984,NOW=new Date().getFullYear();
+function firsts(){return Object.keys(S.countries).filter(k=>S.countries[k].s==='been'&&!NOTCOUNTED[k]).map(k=>[k,S.countries[k].y||NOW])}
+function planBy(){const py={};for(const k in S.countries){const c=S.countries[k];if(c.s==='plan'&&c.y&&!NOTCOUNTED[k])py[Math.max(c.y,NOW)]=(py[Math.max(c.y,NOW)]||0)+1}return py}
+function pace(){
+ const f=firsts(),by={};f.forEach(([,y])=>by[y]=(by[y]||0)+1);
+ let best=0,from=NOW-4;for(let y=1999;y<=NOW-4;y++){let n=0;for(let i=0;i<5;i++)n+=by[y+i]||0;if(n>best){best=n;from=y}}
+ const left=Math.max(.5,(new Date(S.birthday+'T00:00:00')-new Date())/(365.25*864e5));
+ return{need:Math.max(0,50-f.length)/left,best:best/5,from,by};
+}
+function journey(){
+ const f=firsts(),pc=pace(),by=pc.by,trips=(S.trips||[]).filter(t=>t.y>BORN);
+ const C={};for(const k of['Europe','Asia','Oceania','North America','South America','Africa','Antarctica'])C[k]={b:0,p:0};
+ f.forEach(([k])=>{(C[contOf(k)]??={b:0,p:0}).b++});
+ for(const k in S.countries)if(S.countries[k].s==='plan'&&!NOTCOUNTED[k])(C[contOf(k)]??={b:0,p:0}).p++;
+ const mx=Math.max(...Object.values(C).map(v=>v.b+v.p),1);
+ $('conts').innerHTML=Object.entries(C).filter(([k,v])=>k!=='Antarctica'||v.b+v.p).map(([k,v])=>`<div class="cr"><span>${esc(k)}</span><b>${v.b}${v.p?` <span style="color:var(--faint)">+${v.p}</span>`:''}</b><div class="meter"><i style="width:${v.b/mx*100}%;background:${CCOL[k]||'#999'}"></i><i style="width:${v.p/mx*100}%;background:${CCOL[k]||'#999'};opacity:.3"></i></div></div>`).join('')
+  +`<p class="cap">Solid is been, faded is planned.${C.Africa.b===0&&C['South America'].b===0?' Africa and South America are still blank pages.':''}</p>`;
+ const visits={};trips.forEach(t=>t.c.forEach(c=>visits[c]=(visits[c]||0)+1));
+ const topN=Math.max(0,...Object.values(visits)),tops=Object.keys(visits).filter(k=>visits[k]===topN);
+ const ny=Object.keys(by).map(Number).filter(y=>y>BORN).sort((a,b)=>a-b);
+ let gap=0,g0=0;for(let i=1;i<ny.length;i++){const d=ny[i]-ny[i-1]-1;if(d>gap){gap=d;g0=ny[i-1]+1}}
+ const bestY=ny.reduce((a,y)=>by[y]>(by[a]||0)?y:a,ny[0]);
+ const first=trips[0]||{y:BORN,c:['IN'],n:''},homes=[...new Set((S.trips||[]).filter(t=>t.h).flatMap(t=>t.c))];
+ const dec=d=>f.filter(([,y])=>y-BORN>=d&&y-BORN<d+10).length;
+ const py=planBy();let run=f.length,hit=null;for(let y=NOW;y<=2040;y++){run+=py[y]||0;if(run>=50&&hit==null)hit=y}
+ const BY=+S.birthday.slice(0,4);
+ const DEC=[[0,'My first decade','Born in India','Home base for my first 15 years.'],[10,'My teens','First stamp: Nepal','A school trip at 15. Then a long wait.'],[20,'My 20s','The great escape','UAE, Melbourne, Scotland, England. 2013 alone added five.'],[30,'My 30s','Best decade so far','Moved to Australia, then Japan, the USA, Central Europe, Italy and Greece.'],[40,'My 40s','The big one',null]];
+ $('fun').innerHTML=DEC.map(([d,l,h,sub])=>{const n=dec(d),y=BORN+d;if(sub==null){const xs=f.filter(([,yy])=>yy-BORN>=40).map(([k])=>name(k));sub=`${xs.join(', ')} so far. ${Math.max(0,50-f.length)} to go${hit&&hit<=BY?`, plan lands 50 in ${hit}`:`, plan reaches ${run}`}.`}
+  return `<div class="tile${d===40?' now':''}"><span>${esc(l)} · ${y}–${String(y+9).slice(2)}</span><strong>+${n}</strong><b>${esc(h)}</b><em>${esc(sub)}</em></div>`}).join('');
+ $('jsub').textContent=`${f.length} countries in ${NOW-BORN} years and ${trips.length} trips since my first stamp. ${Math.max(0,50-f.length)} to go before ${BY}.`;
+ race();
+}
+function race(){
+ const el=$('race'),W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+ const f=firsts(),sm=W<520,y0=BORN,y1=Math.max(+S.birthday.slice(0,4),NOW+1),bm=+S.birthday.slice(5,7)||1;
+ const L=sm?24:32,Rr=sm?10:56,top=12,mid=H*.68,bT=mid+26,bot=H-20;
+ const X=y=>L+(y-y0)/(y1+1-y0)*(W-L-Rr),Y=v=>mid-v/55*(mid-top),step=X(y0+1)-X(y0);
+ const by={};f.forEach(([,y])=>by[y]=(by[y]||0)+1);
+ const vis={};(S.trips||[]).forEach(t=>{if(t.y>BORN)vis[t.y]=(vis[t.y]||0)+t.c.length});
+ const py=planBy(),cum={};let c=0,d=`M${X(y0)},${Y(0)}`;
+ for(let y=y0;y<=NOW;y++){c+=by[y]||0;cum[y]=c;d+=`V${Y(c)}H${X(y+1)}`}
+ let p=c,pd=`M${X(NOW+1)},${Y(c)}`;for(let y=NOW+1;y<=y1;y++){p+=(py[y]||0)+(y===NOW+1?(py[NOW]||0):0);pd+=`V${Y(p)}H${X(y+1)}`}
+ const gx=X(y1+(bm-1)/12);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Countries visited over time against the goal of 50">`;
+ s+=`<rect x="${X(2020)}" y="${top}" width="${X(2022)-X(2020)}" height="${bot-top}" style="fill:var(--s2)" opacity=".7"/>`;
+ if(!sm)s+=`<text x="${X(2021)}" y="${top+12}" text-anchor="middle">Pandemic</text>`;
+ for(const v of[10,20,30,40])s+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--border)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ s+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(50)}" y2="${Y(50)}" style="stroke:var(--accent)" stroke-dasharray="2 4"/><text x="${L-6}" y="${Y(50)+4}" text-anchor="end" class="ann">50</text>`;
+ s+=`<path d="${d}V${Y(0)}Z" style="fill:var(--accent)" fill-opacity=".14"/><path d="${d}" fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ s+=`<path d="${pd}" fill="none" style="stroke:var(--new)" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/>`;
+ s+=`<line x1="${X(NOW+1)}" y1="${Y(c)}" x2="${gx}" y2="${Y(50)}" style="stroke:var(--ink)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>`;
+ s+=`<circle cx="${gx}" cy="${Y(50)}" r="5" style="fill:var(--surface);stroke:var(--accent)" stroke-width="2.5"/>`;
+ if(!sm)s+=`<text x="${gx+8}" y="${Y(50)+4}" class="ann">50 at 50</text>`;
+ s+=`<circle cx="${X(NOW+1)}" cy="${Y(c)}" r="5" style="fill:var(--accent)"/><text x="${X(NOW+1)-8}" y="${Y(c)-10}" text-anchor="end" class="ann">Today, ${c}</text>`;
+ if(!sm){const ny=Object.keys(by).map(Number).filter(y=>y>BORN).sort((a,b)=>a-b),fy=ny[0],bY=ny.reduce((a,y)=>by[y]>(by[a]||0)?y:a,ny[0]);
+  for(const[y,t]of[[fy,`First stamp at ${fy-BORN}`],[bY,`${bY}, +${by[bY]}`]])if(y&&y<NOW-1)s+=`<circle cx="${X(y)}" cy="${Y(cum[y])}" r="3.5" style="fill:var(--accent)"/><text x="${X(y)-7}" y="${Y(cum[y])-8}" text-anchor="end" class="ann">${t}</text>`}
+ const mv=Math.max(4,...Object.values(vis),...Object.values(py)),bh=v=>v/mv*(bot-bT),bw=Math.max(2,step*.7);
+ for(let y=y0+1;y<=y1;y++){const x=X(y)+(step-bw)/2,n=by[y]||0,v=Math.max(vis[y]||0,n),q=(py[y]||0)+(y===NOW+1?(py[NOW]||0):0);
+  if(v){s+=`<rect x="${x}" y="${bot-bh(v)}" width="${bw}" height="${bh(v)}" rx="1.5" style="fill:var(--faint)" opacity=".45"/>`;if(n)s+=`<rect x="${x}" y="${bot-bh(n)}" width="${bw}" height="${bh(n)}" rx="1.5" style="fill:var(--accent)"/>`}
+  if(y>NOW&&q)s+=`<rect x="${x+.75}" y="${bot-bh(q)}" width="${bw-1.5}" height="${bh(q)}" rx="1.5" fill="none" style="stroke:var(--new)" stroke-dasharray="2 2"/>`}
+ s+=`<line x1="${L}" x2="${W-Rr}" y1="${bot}" y2="${bot}" style="stroke:var(--border)"/>`;
+ if(!sm)s+=`<text x="${L}" y="${bT-6}">Trips per year</text>`;
+ for(const y of[1984,1994,2004,2014,2024,2034])if(y<=y1)s+=`<text x="${X(y)+step/2}" y="${H-4}" text-anchor="middle">${sm?"'"+String(y).slice(2):y}${sm?'':` · ${y-BORN}`}</text>`;
+ for(let y=y0;y<=y1;y++){const ts=(S.trips||[]).filter(t=>t.y===y).map(t=>t.n).join('; '),q=Object.keys(S.countries).filter(k=>S.countries[k].s==='plan'&&S.countries[k].y===y).map(name).join(', ');
+  s+=`<rect class="hov" x="${X(y)}" y="${top}" width="${step}" height="${bot-top}"><title>${y}, age ${y-BORN}: ${esc(ts||(q?'Planned: '+q:'no trips'))}${by[y]?` (${by[y]} new)`:''}</title></rect>`}
+ el.innerHTML=s+'</svg>';
+}
+const raceRO=new ResizeObserver(()=>race());raceRO.observe($('race'));
+function setT(v){T=v;const lb=$('bigyr');if(T==null){lb.innerHTML='';$('yr').value=NOW}else{const n=firsts().filter(([,y])=>y<=T).length;lb.innerHTML=`${T}<small>${n} ${n===1?'country':'countries'} · age ${T-BORN}</small>`;$('yr').value=T}drawMap()}
+function stopPlay(){clearTimeout(playT);playT=null;$('play').textContent='Replay my travels';$('play').setAttribute('aria-pressed','false')}
+$('yr').max=NOW;$('yr').value=NOW;
+$('yr').oninput=()=>{stopPlay();const v=+$('yr').value;setT(v>=NOW?null:v)};
+$('play').onclick=()=>{if(playT){stopPlay();return}const by=pace().by;let y=BORN;setT(y);$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');
+ const nx=()=>{y++;if(y>NOW){stopPlay();playT=setTimeout(()=>{playT=null;setT(null)},2000);$('play').textContent='Replay my travels';return}setT(y);playT=setTimeout(nx,by[y]?750:160)};playT=setTimeout(nx,700)};
+function render(){stats();filters();drawMap();road();notes();board();foot();journey()}
+
+function openExp(e,isNew){
+ sel=e;drawMap();
+ const opts=PK.map(p=>`<option value="${p}"${e.p===p?' selected':''}>${P[p]}</option>`).join('');
+ $('card').innerHTML=`<button class="x" id="cx" aria-label="Close">×</button>
+ <div class="meta"><i class="dot" style="background:var(--${e.p})"></i>${P[e.p]}${e.rb?' · rebuilt, edit freely':''}</div>
+ <h3>${isNew?'New experience':esc(e.t)}</h3><div class="meta">${esc(e.place||'')}</div>
+ <div class="seg" style="margin-top:14px"><button class="btn${e.done?' pri':''}" id="cdone">${e.done?'Done on '+esc(e.done):'Tick it off'}</button></div>
+ <label for="ft">What</label><input id="ft" value="${esc(e.t)}">
+ <label for="fp">Where</label><input id="fp" value="${esc(e.place||'')}" placeholder="Place, or Inner journey">
+ <label for="fc">Pin it on a country</label><select id="fc"><option value="">No pin</option>${MAP?Object.keys(MAP.paths).map(cc=>[cc,MAP.paths[cc].name]).concat(Object.entries(SMALL).map(([k,v])=>[k,v[0]])).sort((a,b)=>a[1].localeCompare(b[1])).map(([cc,n])=>`<option value="${cc}"${e.cc===cc?' selected':''}>${esc(n)}</option>`).join(''):''}</select>
+ <label for="fpi">Pillar</label><select id="fpi">${opts}</select>
+ ${e.done?`<label for="fd">Date done</label><input id="fd" type="date" value="${esc(e.done)}">`:''}
+ <label for="fn">Reflection</label><textarea id="fn" placeholder="One line you'll want to remember">${esc(e.note||'')}</textarea>
+ <div class="row"><button class="btn pri" id="csave">Save</button>${isNew?'':'<button class="btn ghost" id="cdel">Remove</button>'}</div>`;
+ $('card').classList.add('open');
+ $('cx').onclick=close;
+ $('cdone').onclick=()=>{if(isNew){e.done=e.done?null:today()}else tick(e.id,!e.done);openExp(S.exps.find(x=>x.id===e.id)||e,isNew)};
+ $('csave').onclick=()=>{
+  e.t=$('ft').value.trim()||'Untitled adventure';e.place=$('fp').value.trim();e.p=$('fpi').value;e.note=$('fn').value;
+  if($('fd')&&$('fd').value)e.done=$('fd').value;
+  const nc=$('fc').value;if(nc!==(e.cc||'')){e.cc=nc||undefined;if(!nc){delete e.lat;delete e.lon}else{const ll=centre(nc);e.lat=ll[0];e.lon=ll[1]}}
+  delete e.rb;if(isNew)S.exps.push(e);save();close();render();toast('Saved')};
+ if(!isNew)$('cdel').onclick=()=>{const i=S.exps.indexOf(e);const old=e;S.exps.splice(i,1);save();close();render();toast('Removed. ',()=>{S.exps.splice(i,0,old);save();render()})};
+}
+function centre(cc){
+ if(SMALL[cc])return[SMALL[cc][1],SMALL[cc][2]];
+ const p=document.querySelector(`path[data-cc="${cc}"]`);if(!p)return[0,0];
+ const b=p.getBBox(),x=b.x+b.width/2,y=b.y+b.height/2,I=MAP.insets[0],bb=I.bbox;
+ const X=bb[0].x+x/I.width*(bb[1].x-bb[0].x),Yv=bb[0].y+y/I.height*(bb[1].y-bb[0].y),R=6381372,rd=Math.PI/180;
+ return[(Math.atan(Math.exp(-Yv*0.8/R))/rd-45)/0.4,X/R/rd+MAP.projection.centralMeridian];
+}
+function openC(cc){
+ sel=null;const c=S.countries[cc]||{},s=c.s||'',xs=S.exps.filter(e=>e.cc===cc);
+ $('card').innerHTML=`<button class="x" id="cx" aria-label="Close">×</button>
+ <h3>${esc(name(cc))}</h3><div class="meta">${NOTCOUNTED[cc]?'Not counted toward 50, still worth the trip':s==='been'?'Been there':s==='plan'?'Planned'+(c.y?' for '+c.y:''):cstate(cc)==='dream'?'On the list via an experience':'Not yet'}</div>
+ <div class="seg" style="margin-top:14px">${[['been','Been there'],['plan','Planned'],['','Not yet']].map(([k,l])=>`<button class="btn" data-s="${k}" aria-pressed="${s===k}">${l}</button>`).join('')}</div>
+ ${s==='plan'?`<div class="seg" style="margin-top:10px"><button class="btn" id="fbeach" aria-pressed="${!!c.b}">${c.b?'Beach trip':'Make it a beach trip'}</button></div><label for="fy">Year</label><input id="fy" type="number" min="2026" max="2034" value="${c.y||''}" placeholder="Someday">`:s==='been'?`<label for="fy">First visited</label><input id="fy" type="number" min="1984" max="2034" value="${c.y||''}">`:''}
+ ${xs.length?`<label>Experiences here</label>${xs.map(e=>`<div class="it${e.done?' done':''}" data-e="${esc(e.id)}" style="--pc:var(--${e.p})"><button class="ck${e.done?' on':''}" data-tick="${esc(e.id)}" aria-label="Tick">${e.done?ck:''}</button><div><div class="t">${esc(e.t)}</div><div class="pl">${esc(e.place)}</div></div></div>`).join('')}`:''}`;
+ $('card').classList.add('open');$('cx').onclick=close;
+ $('card').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const v=b.dataset.s;
+  if(!v)delete S.countries[cc];else S.countries[cc]={s:v,y:v==='plan'?(c.s==='plan'?c.y:null):(c.s==='been'&&c.y?c.y:new Date().getFullYear())};
+  const was=s;save();render();openC(cc);if(v==='been'&&was!=='been'){const n=counts().been.length;toast(n>=50?'Fifty. Absolute legend.':`${esc(name(cc))} stamped. ${n} down, ${Math.max(0,50-n)} to go.`)}});
+ if($('fbeach'))$('fbeach').onclick=()=>{S.countries[cc].b=S.countries[cc].b?0:1;save();render();openC(cc)};
+ if($('fy'))$('fy').onchange=()=>{const y=parseInt($('fy').value);S.countries[cc].y=y>=1984&&y<=2040?y:null;save();render()};
+}
+function close(){$('card').classList.remove('open');sel=null;drawMap()}
+function tick(id,on){const e=S.exps.find(x=>x.id===id);if(!e)return;e.done=on?today():null;if(on)fresh=id;save();render();
+ if(on){const n=counts().done;toast(n%5===0?`${n} done. Put $1,000 in the adventure fund.`:`Ticked: ${esc(e.t)}. ${n} of 50.`)}}
+let tt;function toast(m,undo){const t=$('toast');t.innerHTML=m+(undo?'<button class="btn" style="min-height:32px;margin-left:8px" id="undo">Undo</button>':'');t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),undo?6000:3200);if(undo)$('undo').onclick=()=>{undo();t.classList.remove('show')}}
+
+let pubT;
+function save(){return;
+ S.updated=Date.now();
+ try{localStorage.setItem('fifty50v2',JSON.stringify(S))}catch(e){}
+ if(!art)return;clearTimeout(pubT);
+ pubT=setTimeout(async()=>{
+  const d=SRC.cloneNode(true);d.querySelectorAll('script:not([data-own]):not(#st)').forEach(s=>s.remove());for(const at of[...d.attributes])if(at.name!=='lang')d.removeAttribute(at.name);
+  d.querySelector('#st').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+  try{await art.publish('<!DOCTYPE html>\n'+d.outerHTML)}catch(e){}
+ },2500);
+}
+
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-f],[data-l]');if(!t)return;
+ if(t.dataset.tick){ev.stopPropagation();const e=S.exps.find(x=>x.id===t.dataset.tick);tick(e.id,!e.done);if($('card').classList.contains('open')&&!sel&&e.cc)openC(e.cc);return}
+ if(t.dataset.f){filt=t.dataset.f;render();return}
+ if(t.dataset.l){if(t.dataset.l==='c')showC=!showC;else showPins=!showPins;filters();drawMap();return}
+ if(t.dataset.add){openExp({id:'u'+Date.now(),p:t.dataset.add,t:'',place:''},true);return}
+ if(t.closest('#fig')&&dragged)return;
+ if(t.dataset.e){const e=S.exps.find(x=>x.id===t.dataset.e);if(e)openExp(e);return}
+ if(t.dataset.cc==='GB'){$('card').innerHTML=`<button class="x" id="cx" aria-label="Close">×</button><h3>England or Scotland?</h3><div class="meta">Counted separately toward 50</div><div class="seg" style="margin-top:14px"><button class="btn" data-cc="ENG">England</button><button class="btn" data-cc="SCT">Scotland</button></div>`;$('card').classList.add('open');$('cx').onclick=close;return}
+ if(t.dataset.cc){openC(t.dataset.cc);return}
+ if(t.id==='bday'){$('card').innerHTML=`<button class="x" id="cx" aria-label="Close">×</button><h3>When's the big one?</h3><label for="fb">Your 50th birthday</label><input id="fb" type="date" min="2034-01-01" max="2034-12-31" value="${esc(S.birthday)}"><div class="row"><button class="btn pri" id="bs">Save</button></div>`;$('card').classList.add('open');$('cx').onclick=close;$('bs').onclick=()=>{if($('fb').value){S.birthday=$('fb').value;S.bdaySet=true;save();render();close()}}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+let drag=null,dragged=false;
+const fig=$('fig');
+fig.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom'))return;drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};dragged=false});
+window.addEventListener('pointermove',e=>{if(!drag||vb.w>=900)return;const r=fig.getBoundingClientRect(),k=vb.w/r.width,dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.abs(dx)+Math.abs(dy)>4)dragged=true;if(!dragged)return;
+ vb.x=Math.max(0,Math.min(900-vb.w,drag.vx-dx*k));vb.y=Math.max(0,Math.min(500-vb.h,drag.vy-dy*k));$('svg')?.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)});
+window.addEventListener('pointerup',()=>{drag=null;setTimeout(()=>dragged=false,0)});
+function zoom(f){const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.w=Math.max(900/8,Math.min(900,vb.w*f));vb.h=vb.w*500/900;
+ vb.x=Math.max(0,Math.min(900-vb.w,cx-vb.w/2));vb.y=Math.max(0,Math.min(500-vb.h,cy-vb.h/2));drawMap()}
+$('zin').onclick=()=>zoom(.6);$('zout').onclick=()=>zoom(1/.6);$('zreset').onclick=()=>{vb.x=0;vb.y=0;vb.w=900;vb.h=500;drawMap()};
+
+render();
+window.jsVectorMap={addMap:(n,d)=>{MAP=d}};
+const sc=document.createElement('script');
+sc.src='world-map.js';
+sc.onload=()=>{$('loading').remove();render()};
+sc.onerror=()=>{$('loading').textContent='The map could not load right now. The lists below still work.'};
+document.head.appendChild(sc);
+}
+</script></body></html>
