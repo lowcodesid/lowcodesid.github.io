@@ -96,8 +96,8 @@ a.gcard:hover{transform:translateY(-4px);opacity:1}
 .panel{background:var(--board);border:1px solid var(--line);border-radius:14px;padding:28px}
 .tracker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;margin-top:20px}
 .big{font:900 72px/1 var(--fd);letter-spacing:-.04em}.big span{color:var(--soft)}
-.stamps{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:5px}
-.stamps i{height:44px;border-radius:3px;background:var(--line);transform-origin:bottom;animation:grow .5s cubic-bezier(.3,1.4,.5,1) both}
+.stamps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.stamps i{height:34px;border-radius:3px;background:var(--line);transform-origin:bottom;animation:grow .5s cubic-bezier(.3,1.4,.5,1) both}
 .stamps i.on{background:var(--amber)}
 @keyframes grow{from{transform:scaleY(0)}}
 .tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
@@ -119,3 +119,11 @@ footer .help{font-size:13px;color:var(--soft)}
 @media (max-width:900px){.gates,.tags{grid-template-columns:repeat(2,minmax(0,1fr))}.pass{grid-template-columns:1fr}.stub{border-right:0;border-bottom:2px dashed var(--pass-line);flex-direction:row;align-items:center}.photo{width:120px;font-size:36px}.tracker{grid-template-columns:1fr}}
 @media (max-width:640px){.wrap{padding:0 18px}.brow{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.bhead{display:none}.brow .time{font-size:16px}.flaps{gap:2px}.flaps i{width:20px;height:30px;font-size:15px;border-radius:3px;box-shadow:none}.gates,.tags{grid-template-columns:1fr}.pfields{grid-template-columns:1fr}.lede{font-size:18px}.big{font-size:56px}.stamps{grid-template-columns:repeat(10,minmax(0,1fr))}.stamps i{height:28px}.bar nav{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Gate 5: Eight on Me wears its own blue fade and burnt orange */
+.gcard.eom{background:linear-gradient(135deg,#071238 0%,#10309A 55%,#2360E8 100%);border-color:#10309A;color:#fff}
+.gcard.eom .gtop span:first-child{color:#fff}
+.gcard.eom .gtop span:last-child{color:#FF9A57}
+.gcard.eom p{opacity:1}
+.gcard.eom .cta{align-self:flex-start;background:#C2500F;color:#fff;border-radius:10px;padding:12px 16px}
+.eom-logo{display:block;width:220px;max-width:100%;height:auto}

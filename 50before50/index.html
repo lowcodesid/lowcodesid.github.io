@@ -149,7 +149,7 @@ h2{font:600 22px/1.2 var(--fd);margin:0 0 12px}
 </head>
 <body>
 <nav class="dbar" aria-label="Site"><div>
-<a href="../" aria-label="Back to Departures, the homepage">← DEPARTURES</a>
+<a href="../" aria-label="Back to Sid Lammata, the homepage">← SID LAMMATA</a>
 <b>GATE 4 · 50 BEFORE 50</b>
 <span class="sp"></span>
 <a href="../#gates">ALL GATES</a>
@@ -288,7 +288,7 @@ function board(){
   </section>`}).join('');
 }
 function foot(){
- $('foot').innerHTML=`Countdown runs to 2034. England and Scotland count separately, because I lived in both. <a href="../">Back to Departures</a>`;
+ $('foot').innerHTML=`Countdown runs to 2034. England and Scotland count separately, because I lived in both. <a href="../">Back to all gates</a>`;
 }
 const BORN=1984,NOW=new Date().getFullYear();
 function firsts(){return Object.keys(S.countries).filter(k=>S.countries[k].s==='been'&&!NOTCOUNTED[k]).map(k=>[k,S.countries[k].y||NOW])}
