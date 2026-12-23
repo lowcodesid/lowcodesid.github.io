@@ -36,4 +36,4 @@ Type: Archivo (display and body), JetBrains Mono (board, data).
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/sidlammata/) · [GitHub](https://github.com/lowcodesid) · [Instagram: @tothemenandback](https://www.instagram.com/tothemenandback/)
+[LinkedIn](https://www.linkedin.com/in/sidlammata/) · [GitHub](https://github.com/lowcodesid) · [Instagram: @slammyfeet](https://www.instagram.com/slammyfeet/)
